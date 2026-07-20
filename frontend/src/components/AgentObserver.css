@@ -1,0 +1,112 @@
+.agent-observer {
+    display: flex;
+    flex-direction: column;
+    max-height: 350px;
+}
+
+.agents-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.agent-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.agent-row:hover {
+    border-color: var(--border-accent);
+}
+
+.agent-row.processing {
+    border-left: 3px solid var(--status-processing);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.agent-row.waiting {
+    border-left: 3px solid var(--status-waiting);
+    background: rgba(245, 158, 11, 0.1);
+}
+
+.agent-row.error {
+    border-left: 3px solid var(--status-error);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.agent-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    width: 36px;
+    text-align: center;
+}
+
+.agent-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.agent-name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: 2px;
+}
+
+.agent-short-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.agent-status-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+}
+
+.agent-status-label.processing {
+    animation: pulse 1s infinite;
+}
+
+.agent-task {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.agent-row.processing .agent-task,
+.agent-row.waiting .agent-task {
+    color: var(--text-primary);
+}
+
+/* Legend */
+.agent-legend {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+    padding: var(--space-sm);
+    border-top: 1px solid var(--border-primary);
+    background: var(--bg-tertiary);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}

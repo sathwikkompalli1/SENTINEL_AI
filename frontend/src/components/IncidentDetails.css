@@ -1,0 +1,319 @@
+.incident-details {
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+}
+
+.details-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.details-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.severity-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm);
+    color: white;
+    text-transform: uppercase;
+}
+
+.service-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.state-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid;
+    border-radius: var(--radius-sm);
+}
+
+.details-section {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+}
+
+.details-section h4 {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-sm);
+}
+
+.symptoms-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.symptoms-list li {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    padding-left: var(--space-md);
+    position: relative;
+}
+
+.symptoms-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+}
+
+/* AI Analysis */
+.ai-analysis {
+    border-left: 3px solid var(--accent-primary);
+}
+
+.analysis-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.analysis-item .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-transform: uppercase;
+}
+
+.analysis-item p {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    margin-top: var(--space-xs);
+}
+
+/* Remediation Steps */
+.remediation-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+}
+
+.step-num {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-primary);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.step-action {
+    flex: 1;
+    font-size: 0.875rem;
+}
+
+.step-risk {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+}
+
+.step-risk.risk-low {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--severity-low);
+}
+
+.step-risk.risk-medium {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--severity-medium);
+}
+
+.step-risk.risk-high {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--severity-high);
+}
+
+/* Warnings */
+.warnings {
+    border-left: 3px solid var(--severity-medium);
+}
+
+.warnings ul {
+    list-style: none;
+}
+
+.warnings li {
+    font-size: 0.875rem;
+    color: var(--severity-medium);
+    padding-left: var(--space-md);
+    position: relative;
+}
+
+.warnings li::before {
+    content: '⚠';
+    position: absolute;
+    left: 0;
+}
+
+/* Execution Logs */
+.execution-logs {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background: var(--bg-primary);
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.exec-log {
+    padding: var(--space-xs) 0;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.exec-log:last-child {
+    border-bottom: none;
+}
+
+/* Approval Section */
+.approval-section {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid var(--severity-medium);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+}
+
+.approval-section h4 {
+    color: var(--severity-medium);
+    margin-bottom: var(--space-md);
+}
+
+.modify-input textarea,
+.reject-input input {
+    width: 100%;
+    padding: var(--space-sm);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    margin-bottom: var(--space-sm);
+    resize: vertical;
+}
+
+.modify-input textarea {
+    min-height: 80px;
+}
+
+.modify-input textarea:focus,
+.reject-input input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+.approval-buttons {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+/* Chat Section */
+.chat-section {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+}
+
+.chat-section h4 {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-sm);
+}
+
+.chat-messages {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.no-messages {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-align: center;
+    padding: var(--space-md);
+}
+
+.chat-message {
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+}
+
+.chat-message.user {
+    background: rgba(59, 130, 246, 0.1);
+    border-left: 2px solid var(--accent-primary);
+}
+
+.chat-message.assistant {
+    background: rgba(139, 92, 246, 0.1);
+    border-left: 2px solid var(--accent-secondary);
+}
+
+.message-role {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.chat-message p {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    margin-top: var(--space-xs);
+}
+
+.chat-input-wrapper {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.chat-input-wrapper input {
+    flex: 1;
+    padding: var(--space-sm);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.chat-input-wrapper input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
